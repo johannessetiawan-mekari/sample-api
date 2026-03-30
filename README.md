@@ -1,36 +1,127 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🍽️ Restaurant Menu Management API
 
-## Getting Started
+A robust, lightweight RESTful API built with **Next.js** and **MongoDB** for managing restaurant menus. This project demonstrates how to handle CRUD (Create, Read, Update, Delete) operations using Next.js API Routes and Mongoose.
 
-First, run the development server:
+## 🚀 Features
 
+* **Create**: Add new dishes to the menu with price, category, and descriptions.
+* **Read**: Retrieve the entire menu or fetch specific item details by ID.
+* **Update**: Modify existing menu entries (e.g., price changes or availability).
+* **Delete**: Remove items from the database.
+* **Database Integration**: Persistent storage using MongoDB Atlas or local MongoDB.
+* **Environment Safety**: Secure configuration using `.env` files.
+
+---
+
+## 🛠️ Tech Stack
+
+* **Framework:** [Next.js 14/15](https://nextjs.org/) (App Router or Pages Router)
+* **Database:** [MongoDB](https://www.mongodb.com/)
+* **ODM:** [Mongoose](https://mongoosejs.com/)
+* **Language:** JavaScript / TypeScript
+
+---
+
+## 📋 Prerequisites
+
+Before you begin, ensure you have the following installed:
+* [Node.js](https://nodejs.org/) (v18.x or later)
+* A MongoDB Atlas account or a local MongoDB instance.
+
+---
+
+## ⚙️ Getting Started
+
+### 1. Clone the Repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/your-username/restaurant-menu-api.git
+cd restaurant-menu-api
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install Dependencies
+```bash
+npm install
+# or
+yarn install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Environment Configuration
+Create a `.env.local` file in the root directory and add your MongoDB connection string:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+MONGODB_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/restaurant_db?retryWrites=true&w=majority
+```
 
-## Learn More
+### 4. Run the Development Server
+```bash
+npm run dev
+```
+The API will be available at `http://localhost:3000`.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🛣️ API Endpoints
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Menu Schema
+Items are expected to follow this structure:
+```json
+{
+  "name": "Truffle Pasta",
+  "description": "Creamy mushroom sauce with black truffle oil",
+  "price": 18.50,
+  "category": "Main Course",
+  "available": true
+}
+```
 
-## Deploy on Vercel
+### Endpoints Overview
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| **GET** | `/api/menu` | Fetch all menu items |
+| **POST** | `/api/menu` | Create a new menu item |
+| **GET** | `/api/menu/[id]` | Get a single item by ID |
+| **PUT** | `/api/menu/[id]` | Update an existing item |
+| **DELETE** | `/api/menu/[id]` | Delete an item |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### API docs
+You can see th API documentation on /api-docs
+
+#### Example Request: Create Item
+**POST** `/api/menu`
+```json
+{
+  "name": "Margherita Pizza",
+  "price": 12.99,
+  "category": "Pizza"
+}
+```
+
+---
+
+## 📂 Project Structure
+
+```text
+├── models/
+│   └── Menu.js          # Mongoose Schema definition
+├── lib/
+│   └── mongodb.js       # Database connection utility
+├── app/
+│   └── api/
+│       └── menu/
+│           ├── route.js # GET & POST handlers
+│           └── [id]/
+│               └── route.js # GET, PUT, & DELETE handlers
+├── .env.local           # Environment variables (gitignored)
+└── package.json
+```
+
+---
+
+## 🔒 Security Notes
+
+* **CORS:** By default, Next.js API routes are same-origin. If you plan to call this from a different domain, you must configure CORS headers.
+* **Validation:** Ensure you add input validation (e.g., using Zod or Joi) to prevent malicious data from entering your database.
+
+## 📄 License
+This project is licensed under the MIT License.
